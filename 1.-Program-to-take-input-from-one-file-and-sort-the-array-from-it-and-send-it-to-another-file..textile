@@ -1,0 +1,56 @@
+Write a Program to take input from one file and sort the array from it and send it to another file.
+
+<pre><code>
+#include <stdio.h>
+FILE *fp;                                    //Declares a file pointer.                       
+int a, b[50],temp;                           //Integer variables declaration.
+char c;                                      //Character Declaration.
+void readarr(int a)                          //Function Defination to read array from file.
+{
+    for (int i = 0; i < a; i++)
+    {
+        fscanf(fp, "%d", &b[i]);             //Read inputs from file "stringfile".
+    }
+}
+
+void bubble(int a,int b[])                   //Function Defination to Sort the array recorded.                   
+{
+    for(int i=0;i<a-1;i++)
+    {
+        for(int j=0;j<a-i-1;j++)             //Sorting logic
+        {
+            if(b[j]>b[j+1])
+            {                                  
+                temp=b[j];
+                b[j]=b[j+1];
+                b[j+1]=temp;
+            }
+        }
+    }
+}
+
+void display(int b[])                        //Function defination to display the sorted Array in another file.
+{
+    for(int i=0;i<a;i++)
+    {
+        fprintf(fp,"%d\t",b[i]);             //To print in the file "stringfile1"
+    }
+}
+
+int main()
+{
+    fp = fopen("stringfile.txt", "r");       //To open the file in read mode.
+    fscanf(fp, "%d", &a);                    //Read number of elements in file.
+    readarr(a);                              //Function call.
+    bubble(a,b);                             //Function call.
+    fclose(fp);                              //Close the File.
+
+    fp = fopen("stringfile1.txt", "w");      //To open the file in write mode.      
+    display(b);                              //To display in new file.
+    fprintf(fp,"\nMission accomplished");    //To indicate that the process is completed.
+    fclose(fp);                              //Close the file.
+
+    printf("DONE\n");                        //To indicate that the process is completed in compiler.
+    return 0;
+}
+</code></pre>
