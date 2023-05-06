@@ -1,0 +1,69 @@
+<pre><code>
+#include <stdio.h>
+#include <stdlib.h>
+
+FILE *fp;                                    //Declares a file pointer.
+int a, b[50],temp,count=0;                   //Integer variables declaration.
+char c;                                      //Character Declaration.
+int rand();                                  //Declaration of random function.
+void readarr(int a)                          //Function Defination to read array from file.
+
+{
+    for (int i = 0; i < a; i++)
+    {
+        fscanf(fp, "%d", &b[i]);             //Read inputs from file "stringfile".
+        printf("%d. %d\n",i+1,b[i]);
+    }
+}
+
+void bubble(int a,int b[])                   //Function Defination to Sort the array recorded.
+{
+    for(int i=0;i<a-1;i++)
+    {
+        for(int j=0;j<a-i-1;j++)
+        {
+            if(b[j]>b[j+1])
+            {
+                temp=b[j];
+                b[j]=b[j+1];
+                b[j+1]=temp;
+            }
+        }
+    }
+}
+
+void display(int b[])                        //Function defination to display the sorted Array in another file.
+{
+    for(int i=0;i<a;i++)
+    {
+        fprintf(fp,"%d\n",b[i]);             //To print in the file "stringfile1"
+    }
+}
+
+int main()
+{
+    fp = fopen("stringfile.txt", "r");       //To open the file in read mode.
+    fscanf(fp, "%d", &a);                    //Read number of elements in file.
+    fclose(fp);                              //Close the File.
+    
+    fp = fopen("stringfile.txt", "w");       //To open the file in write mode.
+    for(int i=0;i<a;i++)
+    {
+        fprintf(fp," %d",rand());            //Command to get random numbers from computer as inputs
+    }
+    fclose(fp);
+
+    fp = fopen("stringfile.txt", "r");
+    readarr(a);                              //Function call.
+    bubble(a,b);                             //Function call.
+    fclose(fp);                              //Close file.
+
+    fp = fopen("stringfile1.txt", "w");
+    display(b);                              //To display in new file.    
+    fprintf(fp,"\nMission accomplished");    //To indicate that the process is completed.
+    fclose(fp);                              //Close the file.
+
+    printf("\nDONE\n");                      //To indicate that the process is completed in compiler.
+    return 0;
+}
+</code></pre>
