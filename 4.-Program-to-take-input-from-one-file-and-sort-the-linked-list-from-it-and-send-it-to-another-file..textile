@@ -1,0 +1,118 @@
+<pre><code>
+//Write a Program to take input from one file and sort the linked list from it and send it to another file.
+
+
+#include <stdio.h>
+#include <stdlib.h>
+
+FILE *fp;                                    //Declares a file pointer.
+int a, b, temp;                              //Integer variables declaration.
+
+struct node                                  //Declaration of node.
+{
+    int data;
+    struct node *next;
+};
+
+struct node *head, *tail = NULL;             //Declaring node pointer
+
+void addNode(int data)
+{
+    // Create a new node
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    newNode->data = data;
+    newNode->next = NULL;
+
+    // Checks if the list is empty
+    if (head == NULL)
+    {
+        // If list is empty, both head and tail will point to new node
+        head = newNode;
+        tail = newNode;
+    }
+    else
+    {
+        // newNode will be added after tail such that tail's next will point to newNode
+        tail->next = newNode;
+        // newNode will become new tail of the list
+        tail = newNode;
+    }
+}
+
+void sortList()
+{
+    // Node current will point to head
+    struct node *current = head, *index = NULL;
+    int temp;
+
+    if (head == NULL)
+    {
+        return;
+    }
+    else
+    {
+        while (current != NULL)
+        {
+            // Node index will point to node next to current
+            index = current->next;
+
+            while (index != NULL)
+            {
+                // If current node's data is greater than index's node data, swap the data between them
+                if (current->data > index->data)
+                {
+                    temp = current->data;
+                    current->data = index->data;
+                    index->data = temp;
+                }
+                index = index->next;
+            }
+            current = current->next;
+        }
+    }
+}
+
+void display()
+{
+    // Node current will point to head
+    struct node *current = head;
+    if (head == NULL)
+    {
+        printf("List is empty \n");
+        return;
+    }
+    while (current != NULL)
+    {
+        // Prints each node by incrementing pointer
+        fprintf(fp, "%d -> ", current->data);
+        current = current->next;
+    }
+    printf("\n");
+}
+
+void readarr(int a)                          //Function Defination to read array from file.
+{
+    for (int i = 0; i < a; i++)
+    {
+        fscanf(fp, "%d", &b);                //Read inputs from file "stringfile".                
+        addNode(b);                          //To create a linked list of inputs recorded.
+    }
+}
+
+int main()
+{
+    fp = fopen("stringfile.txt", "r");       //To open the file in read mode.
+    fscanf(fp, "%d", &a);                    //Read number of elements in file.
+    sortList();                              //Function call.
+    bubble(a,b);                             //Function call.
+    fclose(fp);                              //Close the File.
+
+    fp = fopen("stringfile1.txt", "w");      //To open the file in write mode.      
+    display();                              //To display in new file.
+    fprintf(fp,"\nMission accomplished");    //To indicate that the process is completed.
+    fclose(fp);                              //Close the file.
+
+    printf("DONE\n");                        //To indicate that the process is completed in compiler.
+    return 0;
+}
+</code></pre>
