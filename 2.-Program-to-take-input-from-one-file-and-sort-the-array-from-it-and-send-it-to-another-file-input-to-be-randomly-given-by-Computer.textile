@@ -1,3 +1,5 @@
+Write a Program to take input from one file and sort the array from it and send it to another file input to be randomly given by Computer.
+
 <pre><code>
 #include <stdio.h>
 #include <stdlib.h>
