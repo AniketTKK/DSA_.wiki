@@ -1,0 +1,125 @@
+<pre><code>
+#include <stdio.h>
+#include <stdlib.h>
+
+FILE *fp;
+int a, b[50],p,i=0,temp;
+
+struct node
+{
+    int data;
+    struct node *next;
+};
+
+struct node *head, *tail = NULL;
+
+void addNode(int data)
+{
+    // Create a new node
+    struct node *newNode = (struct node *)malloc(sizeof(struct node));
+    newNode->data = data;
+    newNode->next = NULL;
+
+    // Checks if the list is empty
+    if (head == NULL)
+    {
+        // If list is empty, both head and tail will point to new node
+        head = newNode;
+        tail = newNode;
+    }
+    else
+    {
+        // newNode will be added after tail such that tail's next will point to newNode
+        tail->next = newNode;
+        // newNode will become new tail of the list
+        tail = newNode;
+    }
+}
+
+void sortList()
+{
+    // Node current will point to head
+    struct node *current = head, *index = NULL;
+    int temp;
+
+    if (head == NULL)
+    {
+        return;
+    }
+    else
+    {
+        while (current != NULL)
+        {
+            // Node index will point to node next to current
+            index = current->next;
+
+            while (index != NULL)
+            {
+                // If current node's data is greater than index's node data, swap the data between them
+                if (current->data > index->data)
+                {
+                    temp = current->data;
+                    current->data = index->data;
+                    index->data = temp;
+                }
+                index = index->next;
+            }
+            current = current->next;
+        }
+    }
+}
+
+void display()
+{
+    // Node current will point to head
+    struct node *current = head;
+    if (head == NULL)
+    {
+        printf("List is empty \n");
+        return;
+    }
+    while (current != NULL)
+    {
+        // Prints each node by incrementing pointer
+        fprintf(fp, "%d. %d\n",i+1, current->data);
+        current = current->next;
+        i++;
+    }
+    printf("\n");
+}
+
+void readarr(int a)
+{
+    for (int i = 0; i < a; i++)
+    {
+        fscanf(fp, "%d", &p);
+        addNode(p);
+    }
+}
+
+int main()
+{
+    fp = fopen("stringfile.txt", "r");
+    fscanf(fp, "%d", &a);
+    fclose(fp);
+
+    fp = fopen("stringfile.txt", "w");
+    for (int i = 0; i < a; i++)
+    {
+        fprintf(fp, " %d", rand());
+    }
+    fclose(fp);
+
+    fp = fopen("stringfile.txt", "r");
+    readarr(a);
+    sortList();
+    fclose(fp);
+    
+    fp = fopen("stringfile1.txt", "w");
+    display();
+    fprintf(fp, "\nMission accomplished");
+    fclose(fp);
+    printf("DONE\n");
+    return 0;
+}
+</code></pre>
